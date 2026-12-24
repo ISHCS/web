@@ -123,6 +123,11 @@
       </nav>
 
       <div class="flex items-center gap-2">
+        <select id="langSelect" aria-label="Select Language" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-teal-500/30 text-cyan-200 focus:outline-none focus:border-amber-400">
+          <option value="en">EN</option>
+          <option value="am">አማ</option>
+          <option value="om">OM</option>
+        </select>
         <button id="openDemoBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white hover:from-cyan-400 hover:to-indigo-500 shadow-lg shadow-indigo-600/25 transition-all active:scale-95">
           Book Demo
         </button>
@@ -547,6 +552,64 @@
   </footer>
 
   <script>
+    // Multi-language translation dictionary (English, Amharic, Afaan Oromo)
+    const TRANSLATIONS = {
+      en: {
+        demoBtn: 'Book Demo',
+        heroTitle: 'Business ERP &amp; Smart Healthcare Solutions for <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">East Africa</span>',
+        heroSub: 'Founded by <strong class="text-white">Amer Abdullah Mohammed</strong> (Founder &amp; CEO), Raji Technology unifies purified water bottling operations, automated payroll, and hospital care into reliable, uninterrupted business platforms.',
+        exploreModules: 'Explore 12 ERP Modules',
+        viewProof: 'View Jiren PLC Verification',
+        lineTitle: 'Automated Bottle Production &amp; Packing',
+        modulesTitle: '12 Integrated Factory Modules',
+        contactTitle: 'Request a Live ERP or EMR Demo'
+      },
+      am: {
+        demoBtn: 'ዲሞ ይያዙ',
+        heroTitle: 'ለምስራቅ አፍሪካ የንግድ ERP እና ብልህ የጤና መፍትሔዎች',
+        heroSub: 'በ<strong class="text-white">አሜር አብደላ መሀመድ</strong> (መስራች እና ዋና ስራ አስፈጻሚ) የተመሰረተው ራጂ ቴክኖሎጂ የታሸገ ውሃ ማምረቻ፣ አውቶማቲክ ደሞዝ እና የሆስፒታል አገልግሎትን ያቀናጃል።',
+        exploreModules: '12 የERP ሞጁሎችን ይመልከቱ',
+        viewProof: 'የጅሬን ኃ/የተ/የግ/ማ ማረጋገጫ ይዩ',
+        lineTitle: 'አውቶማቲክ የጠርሙስ ማምረቻ እና ማሸጊያ መስመር',
+        modulesTitle: '12 የተቀናጁ የፋብሪካ ሞጁሎች',
+        contactTitle: 'ቀጥታ የERP ወይም EMR ዲሞ ይጠይቁ'
+      },
+      om: {
+        demoBtn: 'Diimoo Qabadhu',
+        heroTitle: 'Furmaata ERP Daldalaa fi Fayyaa Gaanfa Afrikaaf',
+        heroSub: 'Kan hundeeffame <strong class="text-white">Ameer Abdullaah Mohaammad</strong> (Hundeeffataa fi Hoji Gaggeessaa Olaanaa) dhaan, Raajii Teeknooloojiin oomisha bishaan qulqulluu, kaffaltii mindaa fi tajaajila hospitaalaa walitti qaba.',
+        exploreModules: 'Moojuulota ERP 12 Ilaali',
+        viewProof: 'Ragaa Jiireen PLC Ilaali',
+        lineTitle: 'Oomisha Qaruuraa fi Saamsuu Ofumaan Hojjetu',
+        modulesTitle: 'Moojuulota Warshaa 12 Walitti Hidhaman',
+        contactTitle: 'Diimoo ERP ykn EMR Kallattii Gaafadhu'
+      }
+    };
+
+    const langSelect = document.getElementById('langSelect');
+    function applyLanguage(lang) {
+      const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      document.documentElement.lang = lang === 'am' ? 'am' : 'en';
+      document.getElementById('openDemoBtn').textContent = t.demoBtn;
+      const h1 = document.querySelector('#top h1');
+      const heroP = document.querySelector('#top p');
+      const exploreLink = document.querySelector('#top a[href="#erp-modules"]');
+      const proofLink = document.querySelector('#top a[href="#proof"]');
+      const lineH2 = document.querySelector('#line-automation h2');
+      const modH2 = document.querySelector('#erp-modules h2');
+      const contactH2 = document.querySelector('#contact h2');
+
+      if (h1) h1.innerHTML = t.heroTitle;
+      if (heroP) heroP.innerHTML = t.heroSub;
+      if (exploreLink) exploreLink.textContent = t.exploreModules;
+      if (proofLink) proofLink.textContent = t.viewProof;
+      if (lineH2) lineH2.innerHTML = t.lineTitle;
+      if (modH2) modH2.textContent = t.modulesTitle;
+      if (contactH2) contactH2.textContent = t.contactTitle;
+    }
+
+    langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
+
     // 12 ERP Modules data from Aqua Addis Proposal & Jiren PLC recognition
     const MODULES = [
       { id: '01', name: 'Water Quality & Lab Control', cat: 'production', desc: 'pH, TDS, turbidity, conductivity, ozone/chlorine checks, batch quarantine & EFDA/ESA release gates.' },
