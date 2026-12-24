@@ -1,1 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raji Technology Digital — ERP &amp; Smart Healthcare Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              900: '#1e1b4b',
+            },
+            aqua: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom animations & visual polish */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(1.5deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.08); }
+    }
+    @keyframes syncDash {
+      to { stroke-dashoffset: -48; }
+    }
+    .animate-float { animation: floatSlow 7s ease-in-out infinite; }
+    .animate-glow { animation: pulseGlow 6s ease-in-out infinite; }
+    .sync-line {
+      stroke-dasharray: 8 8;
+      animation: syncDash 2.2s linear infinite;
+    }
 
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle grid background */
+    .bg-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism card hover */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(13, 27, 30, 0.88), rgba(18, 17, 24, 0.84));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(45, 212, 191, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 22px 45px -15px rgba(20, 184, 166, 0.25), 0 0 0 1px rgba(251, 191, 36, 0.2);
+    }
+
+    /* Attractive ambient radial mesh */
+    .bg-aurora {
+      background-image:
+        radial-gradient(at 12% 8%, rgba(20, 184, 166, 0.22) 0px, transparent 48%),
+        radial-gradient(at 88% 14%, rgba(245, 158, 11, 0.18) 0px, transparent 45%),
+        radial-gradient(at 50% 65%, rgba(99, 102, 241, 0.14) 0px, transparent 55%),
+        linear-gradient(180deg, #071114 0%, #0b1619 38%, #11121a 72%, #070a0f 100%);
+    }
+  </style>
+</head>
+<body class="bg-aurora text-slate-100 antialiased selection:bg-teal-400/30 selection:text-amber-200 overflow-x-hidden">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-[#071114]/85 backdrop-blur-xl border-b border-teal-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3m15.364-6.364l-12.728 12.728m0-12.728l12.728 12.728" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white">Raji Technology</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Digital</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#solutions" class="hover:text-cyan-300 transition-colors">Solutions</a>
+        <a href="#line-automation" class="hover:text-cyan-300 transition-colors">Line Automation</a>
+        <a href="#erp-modules" class="hover:text-cyan-300 transition-colors">12 ERP Modules</a>
+        <a href="#savings" class="hover:text-cyan-300 transition-colors">ROI & Savings</a>
+        <a href="#proof" class="hover:text-cyan-300 transition-colors">Jiren PLC Proof</a>
+        <a href="#roadmap" class="hover:text-cyan-300 transition-colors">4-Week Rollout</a>
+        <a href="#contact" class="hover:text-cyan-300 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="openDemoBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white hover:from-cyan-400 hover:to-indigo-500 shadow-lg shadow-indigo-600/25 transition-all active:scale-95">
+          Book Demo
+        </button>
+        <button id="menuToggle" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:border-cyan-500/50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-slate-900/95 border-b border-slate-800 px-4 py-4 space-y-2 text-sm">
+      <a href="#solutions" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">Solutions</a>
+      <a href="#line-automation" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">Line Automation</a>
+      <a href="#erp-modules" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">12 ERP Modules</a>
+      <a href="#savings" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">ROI & Savings</a>
+      <a href="#proof" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">Jiren PLC Proof</a>
+      <a href="#roadmap" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">4-Week Rollout</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-grid pt-14 pb-20 sm:pt-20 sm:pb-28">
+    <!-- Animated ambient orbs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-cyan-500/20 blur-3xl animate-glow"></div>
+    <div class="pointer-events-none absolute top-40 -right-24 w-96 h-96 rounded-full bg-indigo-600/20 blur-3xl animate-glow" style="animation-delay: 2s;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-cyan-300 text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            Established 2023 • Addis Ababa, Ethiopia • Always-On Operations
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
+            Business ERP &amp; Smart Healthcare Solutions for <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">East Africa</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Founded by <strong class="text-white">Amer Abdullah Mohammed</strong> (Founder &amp; CEO), Raji Technology unifies purified water bottling operations, automated payroll, and hospital care into reliable, uninterrupted business platforms.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#erp-modules" class="px-6 py-3.5 rounded-xl bg-white text-slate-950 font-semibold text-sm hover:bg-cyan-50 transition-all shadow-lg">
+              Explore 12 ERP Modules
+            </a>
+            <a href="#proof" class="px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-semibold text-sm hover:border-cyan-400/60 transition-all">
+              View Jiren PLC Verification
+            </a>
+          </div>
+
+          <!-- Endorsement Strip -->
+          <div class="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+              <div class="font-bold text-cyan-300">MInT &amp; MoH</div>
+              <div class="text-slate-400 mt-0.5">National Priority EMR</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+              <div class="font-bold text-emerald-300">Jiren PLC</div>
+              <div class="text-slate-400 mt-0.5">Ref: 028/6/19 &amp; 928/6/19</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+              <div class="font-bold text-indigo-300">Addis ITDB</div>
+              <div class="text-slate-400 mt-0.5">Evaluated &amp; Aligned</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+              <div class="font-bold text-amber-300">EIPA Reg.</div>
+              <div class="text-slate-400 mt-0.5">1608/2011 Nurse Call</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Operations Summary Card -->
+        <div class="lg:col-span-5 animate-float">
+          <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-2xl relative overflow-hidden">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-cyan-400 font-semibold">Operational Continuity</p>
+                <h2 class="text-lg font-bold text-white">Unified Factory &amp; Care Flow</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                Verified
+              </span>
+            </div>
+
+            <!-- Animated SVG Workflow Diagram -->
+            <svg viewBox="0 0 380 210" class="w-full h-auto rounded-2xl bg-slate-950/80 border border-slate-800 p-3">
+              <rect x="16" y="24" width="115" height="62" rx="10" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5" />
+              <text x="73" y="48" text-anchor="middle" fill="#67e8f9" font-size="11" font-weight="700">Factory &amp; Lab</text>
+              <text x="73" y="66" text-anchor="middle" fill="#94a3b8" font-size="9.5">Batch Quality Gates</text>
+
+              <rect x="16" y="124" width="115" height="62" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="1.5" />
+              <text x="73" y="148" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="700">Shifts &amp; Payroll</text>
+              <text x="73" y="166" text-anchor="middle" fill="#94a3b8" font-size="9.5">Attendance Sync</text>
+
+              <line x1="131" y1="55" x2="246" y2="92" stroke="#22d3ee" stroke-width="2" class="sync-line" />
+              <line x1="131" y1="155" x2="246" y2="118" stroke="#818cf8" stroke-width="2" class="sync-line" />
+
+              <rect x="246" y="56" width="118" height="98" rx="12" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.8" />
+              <text x="305" y="88" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Executive Hub</text>
+              <text x="305" y="106" text-anchor="middle" fill="#a5b4fc" font-size="9.5">ETB Finance &amp; Audit</text>
+              <text x="305" y="123" text-anchor="middle" fill="#34d399" font-size="9.5">Zero-Leakage Stock</text>
+              <text x="305" y="139" text-anchor="middle" fill="#cbd5e1" font-size="8.5">National Compliance</text>
+            </svg>
+
+            <div class="mt-5 grid grid-cols-3 gap-2.5 text-center">
+              <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
+                <div class="text-xl font-extrabold text-white" data-count="12">0</div>
+                <div class="text-[11px] text-slate-400">ERP Modules</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
+                <div class="text-xl font-extrabold text-cyan-300" data-count="4">0</div>
+                <div class="text-[11px] text-slate-400">Week Rollout</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
+                <div class="text-xl font-extrabold text-emerald-300">24/7</div>
+                <div class="text-[11px] text-slate-400">Offline Continuity</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship Solutions -->
+  <section id="solutions" class="py-20 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12 reveal">
+        <p class="text-cyan-400 font-semibold text-xs uppercase tracking-widest">Flagship Platforms</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Designed for Bottling Plants &amp; Healthcare</h2>
+        <p class="text-slate-400 mt-3">Purpose-built solutions tailored for Ethiopian operations, statutory payroll, and executive transparency.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6 reveal">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300 mb-4 font-bold">ERP</div>
+          <h3 class="text-xl font-bold text-white">Bottling Plant ERP Suite</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+            Multi-line bottle sizes (330ml, 0.35L, 500ml, 1L, 1.5L, 2L, 5L, 20L jars), packaging &amp; utility control, lab batch release gates, and ETB accounting.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 reveal" style="transition-delay: 100ms;">
+          <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300 mb-4 font-bold">EMR</div>
+          <h3 class="text-xl font-bold text-white">ISHCS / Raji Hospital EMR</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+            Patient vital monitoring, Nurse Calling System (EIPA 1608/2011), OPD/IPD workflows, laboratory &amp; radiology coordination, pharmacy, and billing.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 reveal" style="transition-delay: 200ms;">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300 mb-4 font-bold">PAY</div>
+          <h3 class="text-xl font-bold text-white">Attendance &amp; Payroll Suite</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+            Automated shift attendance synchronization, zero-touch Ethiopian income tax &amp; pension payroll, role-based access, and tamper-proof audit logs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Automated Bottling & Packing Line Simulator -->
+  <section id="line-automation" class="py-20 border-t border-teal-500/15 bg-gradient-to-b from-[#091519]/90 via-[#0d181e]/90 to-[#081014]/95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <p class="text-cyan-400 font-semibold text-xs uppercase tracking-widest">Live Factory Automation</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Automated Bottle Production &amp; Packing</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl">
+            Watch bottles move through filling, lab verification, and automated carton/crate packing with automatic batch counts, yield tracking, and waste logging.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggleLineBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition">
+            Pause Line
+          </button>
+          <select id="skuSelect" aria-label="Select bottle SKU" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-400">
+            <option value="0.5L" data-pack="24">0.5L (24 / Pack)</option>
+            <option value="1L" data-pack="12">1L (12 / Pack)</option>
+            <option value="2L" data-pack="6">2L (6 / Pack)</option>
+            <option value="20L" data-pack="1">20L Jar (1 / Unit)</option>
+          </select>
+          <button id="resetLineBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+            Reset Shift
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 reveal">
+        <!-- Animated Conveyor Track -->
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#060d10] via-[#0c1a20] to-[#060d10] border border-teal-400/20 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-wider text-slate-400 mb-4">
+            <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">1. Blow &amp; Fill</span>
+            <span class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">2. Quality Gate</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">3. Auto Pack &amp; Batch</span>
+          </div>
+
+          <div class="relative h-28 rounded-xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800/90 overflow-hidden flex items-center">
+            <!-- Moving conveyor rail -->
+            <div class="absolute inset-x-0 bottom-2 h-3 bg-slate-800/90 border-t border-cyan-500/30"></div>
+            <div id="conveyorTrack" class="relative w-full h-full"></div>
+          </div>
+        </div>
+
+        <!-- Live Automated Counters -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+            <div class="text-xs text-slate-400">Bottles Produced</div>
+            <div id="bottlesCount" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</div>
+            <div class="text-[11px] text-cyan-300 mt-1">Auto-logged to Shift Yield</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+            <div class="text-xs text-slate-400">Cartons / Crates Packed</div>
+            <div id="packsCount" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1">0</div>
+            <div id="packRuleLabel" class="text-[11px] text-slate-400 mt-1">24 bottles per pack</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+            <div class="text-xs text-slate-400">Rejected / Waste</div>
+            <div id="wasteCount" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">0</div>
+            <div class="text-[11px] text-slate-400 mt-1">Auto-valued in ETB</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+            <div class="text-xs text-slate-400">Batch Clearance</div>
+            <div id="batchStatus" class="text-lg sm:text-xl font-bold text-cyan-300 mt-2">BATCH-001 • READY</div>
+            <div class="text-[11px] text-slate-400 mt-1">Lab-verified dispatch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 Integrated ERP Modules (Interactive Filter) -->
+  <section id="erp-modules" class="py-20 bg-gradient-to-b from-[#0c1b20]/80 to-[#12131d]/85 border-y border-teal-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <p class="text-cyan-400 font-semibold text-xs uppercase tracking-widest">Aqua Addis ERP Proposal</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">12 Integrated Factory Modules</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl">End-to-end automation from raw water intake and lab clearance to biometric payroll, fleet fuel, and executive ETB reporting.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="moduleFilters">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950">All (12)</button>
+          <button data-filter="production" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Production &amp; Lab</button>
+          <button data-filter="hr" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">HR &amp; Payroll</button>
+          <button data-filter="finance" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Sales &amp; Finance</button>
+        </div>
+      </div>
+
+      <div id="modulesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Financial Savings & ROI -->
+  <section id="savings" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12 reveal">
+        <p class="text-emerald-400 font-semibold text-xs uppercase tracking-widest">Direct Money-Saving Engine</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Built Around Bottled Water Economics</h2>
+        <p class="text-slate-400 mt-3">Stop leakage across packaging, utilities, fleet fuel, payroll, and recalls while knowing true profit per SKU.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card rounded-2xl p-5 reveal">
+          <div class="text-cyan-400 font-bold text-sm">01 • Packaging Control</div>
+          <p class="text-slate-300 text-sm mt-2">Stops preform, cap, label, shrink film &amp; 20L jar shrinkage with shift-by-shift yield reconciliation.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 reveal">
+          <div class="text-emerald-400 font-bold text-sm">02 • Zero-Touch Payroll</div>
+          <p class="text-slate-300 text-sm mt-2">Eliminates buddy punching and spreadsheet errors with Ethiopian income tax &amp; pension automation.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 reveal">
+          <div class="text-indigo-400 font-bold text-sm">03 • Fleet &amp; Utilities</div>
+          <p class="text-slate-300 text-sm mt-2">Exposes fuel pilferage, generator runtime blind spots, and EEU electricity cost per bottle.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 reveal">
+          <div class="text-amber-400 font-bold text-sm">04 • Recall Protection</div>
+          <p class="text-slate-300 text-sm mt-2">Enforces pH, TDS, turbidity &amp; microbial lab sign-off before dispatch to protect EFDA/ESA compliance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proven Track Record & Jiren PLC Verification -->
+  <section id="proof" class="py-20 bg-gradient-to-br from-[#0b191e]/90 via-[#111521]/90 to-[#171316]/90 border-y border-teal-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5 reveal">
+          <p class="text-cyan-400 font-semibold text-xs uppercase tracking-widest">Verified Live Deployment</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Jiren PLC — Aqua Jimma Bottled Water</h2>
+          <blockquote class="p-6 rounded-2xl bg-slate-950 border-l-4 border-cyan-400 text-slate-200 italic leading-relaxed">
+            “Effectively eliminated key operational bottlenecks, increased administrative efficiency, reduced material loss, ensured strict quality compliance, and established unprecedented transparency across all factory departments.”
+          </blockquote>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+              <div class="text-slate-400 text-xs">Signed By</div>
+              <div class="font-semibold text-white mt-0.5">Ato Esmael Abrahim (Managing Director)</div>
+              <div class="text-slate-400 text-xs mt-1">Ref: 028/6/19 &amp; 928/6/19 • Certificate of Appreciation</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+              <div class="text-slate-400 text-xs">Reference Contact</div>
+              <div class="font-semibold text-cyan-300 mt-0.5">0902 204444 / 0472 113283</div>
+              <div class="text-slate-400 text-xs mt-1">Ibrahimesmeal7@gmail.com</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 reveal">
+          <div class="glass-card rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-white text-lg">National &amp; Summit Footprint</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300">Digital Ethiopia 2025</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 mt-2"></span>
+                <span>National Health Exhibition — <strong>Science Museum</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 mt-2"></span>
+                <span>Global Health Innovation &amp; Quality Summit — <strong>Adwa Memorial Museum</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 mt-2"></span>
+                <span>Active Industrial Bottling ERP — <strong>Giran / Jiren PLC (Aqua Jimma)</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-indigo-400 mt-2"></span>
+                <span>Endorsed EMR Priority — <strong>MInT &amp; MoH Ethiopia</strong></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Week Implementation Roadmap -->
+  <section id="roadmap" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <p class="text-cyan-400 font-semibold text-xs uppercase tracking-widest">Structured Rollout</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">4-Week Implementation Roadmap</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card rounded-2xl p-6 reveal">
+          <span class="text-xs font-bold text-cyan-400">WEEK 1</span>
+          <h3 class="text-lg font-bold text-white mt-1">Audit &amp; Configuration</h3>
+          <p class="text-sm text-slate-400 mt-2">Bottling lines, lab checkpoints, stores, shifts, SKUs, branding &amp; report templates.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 reveal">
+          <span class="text-xs font-bold text-indigo-400">WEEK 2</span>
+          <h3 class="text-lg font-bold text-white mt-1">Department Setup</h3>
+          <p class="text-sm text-slate-400 mt-2">Workstation rollout, attendance synchronization, user roles &amp; approval controls.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 reveal">
+          <span class="text-xs font-bold text-emerald-400">WEEK 3</span>
+          <h3 class="text-lg font-bold text-white mt-1">Migration &amp; Training</h3>
+          <p class="text-sm text-slate-400 mt-2">Opening stock, ledgers, fleet records &amp; hands-on lab, HR, finance training.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 reveal">
+          <span class="text-xs font-bold text-amber-400">WEEK 4</span>
+          <h3 class="text-lg font-bold text-white mt-1">Parallel Run &amp; Go-Live</h3>
+          <p class="text-sm text-slate-400 mt-2">Live verification against existing records, full cutover &amp; ongoing support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-gradient-to-t from-[#060c10] via-[#0c1a1f]/90 to-transparent border-t border-teal-500/15">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-8 sm:p-10 grid md:grid-cols-2 gap-8 items-center reveal">
+        <div>
+          <p class="text-cyan-400 font-semibold text-xs uppercase tracking-widest">Direct Leadership Contact</p>
+          <h2 class="text-3xl font-bold text-white mt-2">Request a Live ERP or EMR Demo</h2>
+          <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+            <strong>Amer Abdullah Mohammed</strong> — Founder &amp; CEO, Raji Technology (Addis Ababa, Ethiopia).
+          </p>
+          <div class="mt-5 space-y-2 text-sm text-slate-200">
+            <div>Phone: <a href="tel:+251913395143" class="text-cyan-300 hover:underline">+251 913 395 143</a></div>
+            <div>Email: <a href="mailto:amerabdulah634@gmail.com" class="text-cyan-300 hover:underline">amerabdulah634@gmail.com</a></div>
+          </div>
+        </div>
+
+        <form id="demoForm" class="space-y-3">
+          <input type="text" required placeholder="Organization (e.g., Aqua Addis)" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <input type="email" required placeholder="Work Email or Phone" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <select class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
+            <option>Purified Water Bottling ERP (12 Modules)</option>
+            <option>ISHCS / Raji Hospital EMR</option>
+            <option>Attendance &amp; Zero-Touch Payroll</option>
+          </select>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 font-semibold text-sm text-white hover:opacity-95 transition">
+            Schedule Demonstration
+          </button>
+          <div id="formFeedback" class="hidden text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Modal -->
+  <div id="demoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 relative">
+      <button id="closeDemoBtn" aria-label="Close modal" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">&times;</button>
+      <h3 class="text-xl font-bold text-white">Raji Technology Briefing</h3>
+      <p class="text-sm text-slate-300 mt-2">Call <strong class="text-cyan-300">+251 913 395 143</strong> or email <strong class="text-cyan-300">amerabdulah634@gmail.com</strong> to arrange an on-site or remote walkthrough with Amer Abdullah Mohammed.</p>
+      <button id="copyContactBtn" class="mt-5 w-full py-3 rounded-xl bg-cyan-500 text-slate-950 font-semibold text-sm hover:bg-cyan-400 transition">
+        Copy Contact Details
+      </button>
+      <p id="copyStatus" class="text-xs text-emerald-300 mt-2 hidden text-center">Copied to clipboard.</p>
+    </div>
+  </div>
+
+  <footer class="py-8 text-center text-xs text-slate-400 border-t border-teal-500/15 bg-[#05090c]">
+    &copy; 2026 Raji Technology Digital • Addis Ababa, Ethiopia • Enterprise &amp; Healthcare Solutions
+  </footer>
+
+  <script>
+    // 12 ERP Modules data from Aqua Addis Proposal & Jiren PLC recognition
+    const MODULES = [
+      { id: '01', name: 'Water Quality & Lab Control', cat: 'production', desc: 'pH, TDS, turbidity, conductivity, ozone/chlorine checks, batch quarantine & EFDA/ESA release gates.' },
+      { id: '02', name: 'Production & Yield Tracking', cat: 'production', desc: 'Shift & line output logging, packaging yield variance, and end-to-end batch traceability.' },
+      { id: '03', name: 'Inventory & Stock Control', cat: 'production', desc: 'Multi-store transfers, FIFO rotation, batch clearance, low-stock alerts & real-time valuation.' },
+      { id: '04', name: 'Damaged Materials & Waste', cat: 'production', desc: 'Defect logging by shift with automated Birr (ETB) financial loss & waste percentage analytics.' },
+      { id: '05', name: 'Zero-Touch Payroll', cat: 'hr', desc: 'Direct attendance-to-payroll automation with Ethiopian income tax, pension, allowances & payslips.' },
+      { id: '06', name: 'HR & Attendance Control', cat: 'hr', desc: 'Employee profiles, shift schedules, punctuality, absences & departmental labor monitoring.' },
+      { id: '07', name: 'Attendance Integration', cat: 'hr', desc: 'Automated shift check-in and check-out synchronization eliminating manual logs and buddy punching.' },
+      { id: '08', name: 'Sales & Distribution', cat: 'finance', desc: 'Invoices, security gate passes, route deliveries & returnable 20L jar tracking tied to cleared batches.' },
+      { id: '09', name: 'Client & CRM Management', cat: 'finance', desc: 'Distributor, wholesale & institutional profiles, credit limits, aging balances & order histories.' },
+      { id: '10', name: 'Finance & Accounting', cat: 'finance', desc: 'Unified general ledger, cash flow, AP/AR, petty cash controls & SKU margin reporting.' },
+      { id: '11', name: 'Fuel & Fleet Management', cat: 'finance', desc: 'Delivery truck & generator fuel logs, mileage efficiency, preventive maintenance & repair costs.' },
+      { id: '12', name: 'Utility & Overhead Control', cat: 'production', desc: 'EEU electricity, water treatment consumables & generator runtime tracking per bottle.' }
+    ];
+
+    const modulesGrid = document.getElementById('modulesGrid');
+    function renderModules(filter = 'all') {
+      const items = filter === 'all' ? MODULES : MODULES.filter(m => m.cat === filter);
+      modulesGrid.innerHTML = items.map(m => `
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold text-cyan-400">MODULE ${m.id}</span>
+              <span class="text-[11px] uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">${m.cat}</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">${m.name}</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">${m.desc}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderModules();
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700';
+        });
+        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950';
+        renderModules(btn.dataset.filter);
+      });
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Modal & Clipboard (iframe-safe execCommand)
+    const demoModal = document.getElementById('demoModal');
+    document.getElementById('openDemoBtn').addEventListener('click', () => {
+      demoModal.classList.remove('hidden');
+      demoModal.classList.add('flex');
+    });
+    document.getElementById('closeDemoBtn').addEventListener('click', () => {
+      demoModal.classList.add('hidden');
+      demoModal.classList.remove('flex');
+    });
+    document.getElementById('copyContactBtn').addEventListener('click', () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = 'Raji Technology — Amer Abdullah Mohammed | +251 913 395 143 | amerabdulah634@gmail.com';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        const status = document.getElementById('copyStatus');
+        status.classList.remove('hidden');
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+    });
+
+    // Demo form submission
+    document.getElementById('demoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('formFeedback');
+      fb.textContent = 'Request prepared! Please confirm directly via +251 913 395 143 or amerabdulah634@gmail.com for immediate scheduling.';
+      fb.classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Automated Bottling & Packing Line Simulator
+    (function initBottlingAutomation() {
+      const track = document.getElementById('conveyorTrack');
+      const toggleBtn = document.getElementById('toggleLineBtn');
+      const resetBtn = document.getElementById('resetLineBtn');
+      const skuSelect = document.getElementById('skuSelect');
+      const bottlesEl = document.getElementById('bottlesCount');
+      const packsEl = document.getElementById('packsCount');
+      const wasteEl = document.getElementById('wasteCount');
+      const batchEl = document.getElementById('batchStatus');
+      const packRuleLabel = document.getElementById('packRuleLabel');
+
+      let running = true;
+      let bottles = 0;
+      let packs = 0;
+      let waste = 0;
+      let batchNum = 1;
+      let tick = 0;
+      const activeItems = [];
+
+      function getPackSize() {
+        const opt = skuSelect.options[skuSelect.selectedIndex];
+        return Number(opt.dataset.pack || 24);
+      }
+
+      function updateCounters() {
+        const packSize = getPackSize();
+        packs = Math.floor(bottles / packSize);
+        packRuleLabel.textContent = `${packSize} bottles per pack`;
+        bottlesEl.textContent = bottles.toLocaleString();
+        packsEl.textContent = packs.toLocaleString();
+        wasteEl.textContent = waste.toLocaleString();
+        batchNum = 1 + Math.floor(packs / 10);
+        batchEl.textContent = `BATCH-${String(batchNum).padStart(3, '0')} • ACTIVE`;
+      }
+
+      function spawnBottle() {
+        const isDefect = Math.random() < 0.08;
+        const el = document.createElement('div');
+        el.className = `absolute bottom-5 w-7 h-12 rounded-t-lg rounded-b-md border flex flex-col items-center justify-end pb-1 text-[9px] font-bold transition-colors ${
+          isDefect
+            ? 'bg-amber-500/25 border-amber-400 text-amber-200'
+            : 'bg-cyan-400/20 border-cyan-300 text-cyan-100'
+        }`;
+        el.textContent = isDefect ? '!' : 'H2O';
+        track.appendChild(el);
+        activeItems.push({ el, x: -36, isDefect, counted: false });
+      }
+
+      const loop = setInterval(() => {
+        if (!running) return;
+        tick += 1;
+        if (tick % 12 === 0) spawnBottle();
+
+        const width = track.clientWidth || 600;
+        for (let i = activeItems.length - 1; i >= 0; i--) {
+          const item = activeItems[i];
+          item.x += 5.5;
+          item.el.style.transform = `translateX(${item.x}px)`;
+
+          if (!item.counted && item.x > width * 0.78) {
+            item.counted = true;
+            if (item.isDefect) {
+              waste += 1;
+            } else {
+              bottles += 1;
+            }
+            updateCounters();
+          }
+
+          if (item.x > width + 20) {
+            item.el.remove();
+            activeItems.splice(i, 1);
+          }
+        }
+      }, 65);
+
+      toggleBtn.addEventListener('click', () => {
+        running = !running;
+        toggleBtn.textContent = running ? 'Pause Line' : 'Resume Line';
+        toggleBtn.className = running
+          ? 'px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition'
+          : 'px-4 py-2.5 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition';
+      });
+
+      skuSelect.addEventListener('change', updateCounters);
+
+      resetBtn.addEventListener('click', () => {
+        bottles = 0;
+        packs = 0;
+        waste = 0;
+        batchNum = 1;
+        activeItems.splice(0).forEach(it => it.el.remove());
+        updateCounters();
+      });
+
+      updateCounters();
+      window.addEventListener('beforeunload', () => clearInterval(loop));
+    })();
+
+    // IntersectionObserver for scroll reveals & counters
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = Number(el.dataset.count);
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 24));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          el.textContent = target;
+          clearInterval(timer);
+        } else {
+          el.textContent = current;
+        }
+      }, 45);
+    });
+  </script>
+</body>
+</html>
